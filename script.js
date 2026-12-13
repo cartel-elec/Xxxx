@@ -1,0 +1,9 @@
+document.addEventListener('DOMContentLoaded',()=>{
+  document.querySelectorAll('[data-year]').forEach(el=>el.textContent=new Date().getFullYear());
+  const toggle=document.querySelector('.menu-toggle'), nav=document.querySelector('.nav');
+  if(toggle&&nav){toggle.addEventListener('click',()=>{const open=nav.classList.toggle('open');toggle.setAttribute('aria-expanded',String(open));toggle.textContent=open?'×':'☰';});}
+  const contact=document.getElementById('contactForm');
+  if(contact) contact.addEventListener('submit',e=>{e.preventDefault();const d=new FormData(contact);const msg=`Hello CARTEL MULTI-ENGINEERING LTD,%0A%0AI would like to make an inquiry.%0AName: ${encodeURIComponent(d.get('name'))}%0AContact: ${encodeURIComponent(d.get('reply'))}%0AService: ${encodeURIComponent(d.get('service'))}%0ADetails: ${encodeURIComponent(d.get('message'))}`;window.open(`https://wa.me/250788725620?text=${msg}`,'_blank','noopener');});
+  const payment=document.getElementById('paymentForm');
+  if(payment) payment.addEventListener('submit',e=>{e.preventDefault();const d=new FormData(payment);const method=document.querySelector('input[name="method"]:checked')?.value||'Not selected';const msg=`Hello CARTEL MULTI-ENGINEERING LTD,%0A%0AI would like to request official payment instructions.%0AName/Company: ${encodeURIComponent(d.get('customer'))}%0AInvoice/Quote: ${encodeURIComponent(d.get('reference')||'Not provided')}%0AAmount: ${encodeURIComponent(d.get('amount'))} RWF%0APreferred method: ${encodeURIComponent(method)}%0ANote: ${encodeURIComponent(d.get('note')||'None')}%0A%0APlease confirm the official payment details.`;window.open(`https://wa.me/250788725620?text=${msg}`,'_blank','noopener');});
+});
